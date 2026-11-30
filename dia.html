@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Festividad · Utsava</title>
+  <meta name="description" content="Historia, celebración, datos curiosos y reflexión ética de una festividad hindú.">
+  <meta name="theme-color" content="#1A0B10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237B1B2D'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23D8C27E'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dia.css">
+</head>
+<body class="pagina-dia">
+  <div class="franja" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Utsava, inicio">
+      <span class="nav__om" lang="hi">ॐ</span>
+      <span class="nav__marca">Utsava</span>
+    </a>
+    <a class="nav__volver" id="nav-volver" href="index.html#calendario">← Volver al calendario</a>
+  </header>
+
+  <main id="dia"></main>
+
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <button type="button" class="visor__cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <button type="button" class="visor__flecha visor__flecha--ant" data-mover="-1" aria-label="Foto anterior">‹</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption><span class="visor__n"></span><span class="visor__pie"></span><span class="visor__credito"></span></figcaption>
+    </figure>
+    <button type="button" class="visor__flecha visor__flecha--sig" data-mover="1" aria-label="Foto siguiente">›</button>
+  </dialog>
+
+  <footer class="pie pie--dia">
+    <p class="pie__om" lang="hi">ॐ शान्तिः शान्तिः शान्तिः</p>
+    <p>Utsava · Calendario Hindú 2026 – 2027 — Proyecto de <strong>Ética y Trascendencia</strong></p>
+    <p class="pie__fuentes">Fechas: Drik Panchang y HinduPad. Ilustraciones originales en SVG. Fotografías: Wikimedia Commons (ver <a href="index.html#referencias">Referencias y créditos</a>).</p>
+  </footer>
+
+  <script src="js/data/festividades.js"></script>
+  <script src="js/data/detalles.js"></script>
+  <script src="js/data/ampliado.js"></script>
+  <script src="js/data/fotos.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/escenas.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/dia.js"></script>
+</body>
+</html>

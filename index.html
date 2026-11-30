@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utsava · Calendario Hindú 2026–2027</title>
+  <meta name="description" content="Calendario de festividades hindúes de noviembre 2026 a diciembre 2027: grandes festivales, deidades, ritos y lunas sagradas. Proyecto de Ética y Trascendencia.">
+  <meta name="theme-color" content="#1A0B10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237B1B2D'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23D8C27E'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#calendario">Saltar al calendario</a>
+  <div class="franja" aria-hidden="true"></div>
+
+  <!-- ============ Navegación ============ -->
+  <header class="nav">
+    <a class="nav__logo" href="#inicio" aria-label="Utsava, inicio">
+      <span class="nav__om" lang="hi">ॐ</span>
+      <span class="nav__marca">Utsava</span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#como-leer">¿Cómo leer?</a>
+      <a href="#destacados">Festivales</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ Portada ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__petalos" id="petalos" aria-hidden="true"></div>
+      <div class="hero__deva-fondo" lang="hi" aria-hidden="true">उत्सव</div>
+
+      <div class="hero__contenido">
+        <div class="hero__texto">
+          <p class="kicker">Calendario hindú <span class="rombo"></span> 2026 – 2027</p>
+          <h1 class="hero__titulo">
+            <span class="hero__titulo-deva" lang="hi">उत्सव</span>
+            Utsava
+          </h1>
+          <p class="hero__lema">Un año de festividades, lunas sagradas y ritos del <em>Sanātana Dharma</em>.</p>
+          <p class="hero__intro">
+            <em>Utsava</em> significa “festival” en sánscrito. Recorre de noviembre de 2026 a diciembre de 2027 y descubre
+            cuándo se encienden las lámparas de Diwali, cuándo estallan los colores de Holi y por qué
+            cada luna llena tiene un nombre propio.
+          </p>
+          <div class="hero__acciones">
+            <a class="boton boton--claro" href="#calendario">Explorar el año</a>
+            <a class="boton boton--contorno" href="#como-leer">¿Cómo leer el calendario?</a>
+          </div>
+
+          <button type="button" class="proxima" id="proxima"></button>
+
+          <dl class="hero__stats">
+            <div><dt>Festividades</dt><dd id="stat-fest">—</dd></div>
+            <div><dt>Grandes festivales</dt><dd id="stat-mayores">—</dd></div>
+            <div><dt>Lunas sagradas</dt><dd id="stat-lunas">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__arte">
+          <div class="hero__mandala" id="mandala-portada" aria-hidden="true"></div>
+          <div class="hero__escena" id="escena"></div>
+          <p class="hero__pie">Dev Deepawali · Kartik Purnima, 14 de noviembre</p>
+        </div>
+      </div>
+
+      <a class="hero__bajar" href="#como-leer" aria-label="Bajar al instructivo">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ ¿Cómo leer? ============ -->
+    <section class="seccion leer" id="como-leer">
+      <div class="seccion__cab reveal">
+        <p class="kicker kicker--oscuro">Instructivo <span class="rombo"></span> 3 minutos</p>
+        <h2 class="titulo-seccion">¿Cómo leer el calendario? <span lang="hi">पढ़ें</span></h2>
+        <p class="seccion__intro">No necesitas saber nada del hinduismo. Con estos cuatro pasos podrás entender cualquier día del año.</p>
+      </div>
+
+      <ol class="pasos">
+        <li class="paso reveal" style="--i:0">
+          <span class="paso__num" aria-hidden="true">१</span>
+          <h3>Cada tarjeta es un mes</h3>
+          <p>Arriba ves el mes de nuestro calendario. Debajo, en letra pequeña, los <b>meses hindúes</b> que caen en esas semanas: como siguen a la Luna, casi siempre son dos.</p>
+          <div class="demo demo--mes" aria-hidden="true">
+            <div class="demo__cab">
+              <p class="demo__mes">Noviembre <small>2026</small></p>
+              <p class="demo__lunar"><span lang="hi">आश्विन · कार्तिक</span>Ashvin · Kartika</p>
+            </div>
+            <span class="demo__flecha demo__flecha--1">Nuestro mes</span>
+            <span class="demo__flecha demo__flecha--2">Meses hindúes</span>
+          </div>
+        </li>
+
+        <li class="paso reveal" style="--i:1">
+          <span class="paso__num" aria-hidden="true">२</span>
+          <h3>El color dice qué se celebra</h3>
+          <p>Un día pintado es un día de fiesta. El color te dice de qué tipo es:</p>
+          <ul class="demo demo--colores">
+            <li><span class="dia dia--fest dia--mayor"><span class="dia__n">8</span></span><span><b>Gran festival</b> Las fiestas más grandes, como Diwali u Holi.</span></li>
+            <li><span class="dia dia--fest dia--deidad"><span class="dia__n">15</span></span><span><b>Deidad</b> El “cumpleaños” (jayanti) de un dios o diosa.</span></li>
+            <li><span class="dia dia--fest dia--regional"><span class="dia__n">7</span></span><span><b>Año nuevo y cosecha</b> Fiestas de una región o de la cosecha.</span></li>
+            <li><span class="dia dia--fest dia--vrata"><span class="dia__n">20</span></span><span><b>Rito o ayuno</b> Días de oración, promesa (vrata) o ayuno.</span></li>
+          </ul>
+        </li>
+
+        <li class="paso reveal" style="--i:2">
+          <span class="paso__num" aria-hidden="true">३</span>
+          <h3>Fíjate en las lunas</h3>
+          <p>El calendario hindú sigue a la Luna, por eso algunas noches son especiales.</p>
+          <ul class="demo demo--lunas">
+            <li><span class="dia dia--solo-luna dia--purnima"><span class="dia__n">24</span><span class="luna luna--purnima"></span></span><span><b>Luna llena · Purnima</b> Noche de ofrendas y gratitud.</span></li>
+            <li><span class="dia dia--solo-luna dia--amavasya"><span class="dia__n">9</span><span class="luna luna--amavasya"></span></span><span><b>Luna nueva · Amavasya</b> Se recuerda a los antepasados.</span></li>
+            <li><span class="dia dia--fest dia--mayor"><span class="dia__n">8</span><span class="dia__mas">2</span></span><span><b>Un numerito</b> Ese día hay más de una fiesta.</span></li>
+          </ul>
+        </li>
+
+        <li class="paso reveal" style="--i:3">
+          <span class="paso__num" aria-hidden="true">४</span>
+          <h3>Toca y descubre</h3>
+          <p><b>Pasa el cursor</b> sobre un día de color para ver su nombre. <b>Haz clic</b> y se abrirá su página con fotos reales, la leyenda, los rituales, la comida y datos curiosos.</p>
+          <p class="paso__nota">Los días con solo una luna no abren página: solo te avisan la fase lunar.</p>
+          <div class="demo demo--toca" aria-hidden="true">
+            <span class="dia dia--fest dia--mayor"><span class="dia__n">8</span></span>
+            <span class="demo__cursor"></span>
+            <span class="demo__globo">Diwali · Naraka Chaturdashi</span>
+          </div>
+        </li>
+      </ol>
+
+      <div class="ejemplo reveal">
+        <div class="ejemplo__dia" aria-hidden="true">
+          <span class="dia dia--fest dia--mayor"><span class="dia__n">8</span><span class="dia__mas">2</span></span>
+        </div>
+        <div class="ejemplo__txt">
+          <p class="kicker kicker--oscuro">Ejemplo: leamos un día</p>
+          <p><b>8 de noviembre de 2026.</b> Es <b class="t-mayor">rosa</b>: un gran festival. Tiene un <b>2</b>: se celebran dos fiestas, Naraka Chaturdashi y Diwali. Si haces clic verás las dos en la misma página.</p>
+        </div>
+        <a class="boton boton--oscuro" href="dia.html?fecha=2026-11-08">Abrir este día</a>
+      </div>
+
+      <div class="tiempo">
+        <div class="tiempo__texto reveal">
+          <p class="kicker">Para entenderlo mejor</p>
+          <h3 class="tiempo__titulo">¿Por qué las fiestas cambian de fecha cada año?</h3>
+          <ul class="tiempo__claves">
+            <li><b>Se guía por la Luna.</b> Un mes hindú dura lo que tarda la Luna en dar una vuelta: unos 29 días y medio. Nuestro calendario, en cambio, sigue al Sol.</li>
+            <li><b>Cada mes tiene dos mitades.</b> <i>Shukla paksha</i>, cuando la Luna crece, y <i>Krishna paksha</i>, cuando mengua. Cada día lunar se llama <i>tithi</i>.</li>
+            <li><b>Las fiestas se fijan por la Luna.</b> Diwali, por ejemplo, es “la luna nueva del mes de Kartika”. Por eso un año cae en noviembre y otro en octubre.</li>
+            <li><b>Un mes extra.</b> Cada dos o tres años se agrega un mes (<i>Adhik Maas</i>) para que la Luna no se desfase de las estaciones.</li>
+          </ul>
+          <p class="tiempo__nota">La rueda muestra los 12 meses hindúes y las 6 estaciones (<i>ritu</i>) del año indio. Este almanaque se llama <b>Panchang</b>.</p>
+        </div>
+        <div class="tiempo__rueda reveal" id="rueda"></div>
+      </div>
+
+      <div class="glosario reveal">
+        <h3 class="glosario__titulo">Palabras que vas a encontrar</h3>
+        <dl>
+          <div><dt>Puja</dt><dd>Oración con ofrendas: flores, luz, incienso, comida.</dd></div>
+          <div><dt>Vrata</dt><dd>Una promesa religiosa, casi siempre con ayuno.</dd></div>
+          <div><dt>Jayanti</dt><dd>El día en que nació un dios, una diosa o un santo.</dd></div>
+          <div><dt>Ekadashi</dt><dd>El día 11 de cada quincena lunar, dedicado a Vishnu.</dd></div>
+          <div><dt>Tithi</dt><dd>Un día lunar. Las fiestas se cuentan por tithis.</dd></div>
+          <div><dt>Aarti</dt><dd>Mover una lámpara encendida frente a lo sagrado mientras se canta.</dd></div>
+          <div><dt>Prasad</dt><dd>Comida ofrecida a los dioses que luego se comparte.</dd></div>
+          <div><dt>Devanagari <span lang="hi">देवनागरी</span></dt><dd>La escritura del sánscrito y del hindi. Los textos en estas letras son los nombres originales de cada fiesta.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Grandes festivales ============ -->
+    <section class="seccion destacados" id="destacados">
+      <div class="seccion__cab reveal">
+        <p class="kicker kicker--oscuro">Lo esencial del año</p>
+        <h2 class="titulo-seccion">Grandes festivales <span lang="hi">महोत्सव</span></h2>
+        <p class="seccion__intro">Las celebraciones que reúnen a millones de personas en la India y en todo el mundo. Toca una para verla en el calendario.</p>
+        <div class="destacados__controles">
+          <button type="button" class="flecha" data-desplazar="-1" aria-label="Anteriores">‹</button>
+          <button type="button" class="flecha" data-desplazar="1" aria-label="Siguientes">›</button>
+        </div>
+      </div>
+      <ul class="destacados__lista" id="destacados-lista"></ul>
+    </section>
+
+    <!-- ============ Calendario ============ -->
+    <section class="seccion calendario" id="calendario">
+      <div class="seccion__cab reveal">
+        <p class="kicker kicker--oscuro">Noviembre 2026 — Diciembre 2027</p>
+        <h2 class="titulo-seccion">Calendario <span class="titulo-anio">2026–27</span></h2>
+        <p class="seccion__intro">Cada color señala un tipo de celebración. Pasa el cursor sobre un día marcado para ver qué se celebra y haz clic para descubrir su historia y sus datos curiosos.</p>
+      </div>
+
+      <div class="linea reveal" id="linea-año" aria-label="Línea del tiempo"></div>
+
+      <div class="calendario__barra">
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de celebración"></div>
+        <nav class="nav-meses" id="nav-meses" aria-label="Ir a un mes"></nav>
+      </div>
+
+      <div class="meses" id="meses"></div>
+
+      <p class="nota">
+        El calendario hindú es lunisolar: las fechas se calculan con el Panchang y pueden variar ±1 día según la región.
+        Meses lunares según el sistema <em>amānta</em> (del sur y oeste de la India).
+      </p>
+    </section>
+
+    <!-- ============ Referencias y créditos ============ -->
+    <section class="seccion referencias" id="referencias">
+      <div class="seccion__cab reveal">
+        <p class="kicker kicker--oscuro">Fuentes y agradecimientos</p>
+        <h2 class="titulo-seccion">Referencias y créditos <span lang="hi">स्रोत</span></h2>
+        <p class="seccion__intro">De dónde viene la información, quién hizo este proyecto y quién tomó cada fotografía.</p>
+      </div>
+
+      <div class="refs">
+        <article class="ref ref--equipo reveal">
+          <h3>Equipo</h3>
+          <ul class="equipo">
+            <li>Alisson Suyai Mendoza Pérez</li>
+            <li>Bayron Raúl Rodas Hernández</li>
+            <li>Asael Camilo Sanchez Martínez</li>
+            <li>Diego Matías Lara</li>
+          </ul>
+          <p class="ref__nota">Proyecto para la materia <b>Ética y Trascendencia</b>.</p>
+        </article>
+
+        <article class="ref reveal">
+          <h3>Fechas del calendario</h3>
+          <ul>
+            <li><b>Drik Panchang.</b> Calendario y Panchang hindú en línea. <a href="https://www.drikpanchang.com" target="_blank" rel="noopener">drikpanchang.com</a></li>
+            <li><b>HinduPad.</b> Calendario de festividades hindúes. <a href="https://hindupad.com" target="_blank" rel="noopener">hindupad.com</a></li>
+          </ul>
+          <p class="ref__nota">El calendario hindú es lunisolar: algunas fechas pueden variar ±1 día según la región.</p>
+        </article>
+
+        <article class="ref reveal">
+          <h3>Textos clásicos</h3>
+          <ul>
+            <li><i>Ramayana</i>, atribuido a Valmiki.</li>
+            <li><i>Mahabharata</i>, atribuido a Vyasa, incluida la <i>Bhagavad Gita</i>.</li>
+            <li><i>Devi Mahatmya</i> (en el Markandeya Purana).</li>
+            <li><i>Bhagavata Purana</i>, <i>Shiva Purana</i> y <i>Padma Purana</i>.</li>
+            <li><i>Ramcharitmanas</i>, de Tulsidas (siglo XVI).</li>
+          </ul>
+        </article>
+
+        <article class="ref reveal">
+          <h3>Obras de consulta</h3>
+          <ul>
+            <li>Flood, G. (1996). <i>An Introduction to Hinduism</i>. Cambridge University Press.</li>
+            <li>Doniger, W. (2009). <i>The Hindus: An Alternative History</i>. Penguin Press.</li>
+            <li><i>Encyclopaedia Britannica</i>: artículos “Hinduism”, “Diwali”, “Holi”, “Navratri”. <a href="https://www.britannica.com/topic/Hinduism" target="_blank" rel="noopener">britannica.com</a></li>
+            <li>UNESCO, Patrimonio Cultural Inmaterial: Ramlila (2008), Kumbh Mela (2017), Durga Puja de Calcuta (2021) y Garba de Gujarat (2023). <a href="https://ich.unesco.org" target="_blank" rel="noopener">ich.unesco.org</a></li>
+          </ul>
+        </article>
+
+        <article class="ref reveal">
+          <h3>Diseño</h3>
+          <ul>
+            <li>Ilustraciones animadas, mandalas y patrones: <b>originales en SVG</b>, creados para este proyecto.</li>
+            <li>Paleta de color <b>“Indian Summer”</b>: Dusky Dune, Hibiscus, Citrus Red, Gold Dust y Smoky Jade.</li>
+            <li>Patrones inspirados en los murales y textiles de <b>Rajasthan</b>.</li>
+            <li>Tipografías de Google Fonts (licencia SIL Open Font License): Cormorant Garamond, Jost, Rozha One y Tiro Devanagari Hindi. Referencia tipográfica: Amisha.</li>
+          </ul>
+        </article>
+
+        <article class="ref reveal">
+          <h3>Fotografías</h3>
+          <p>Todas las fotografías provienen de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> y se usan bajo licencias libres (Creative Commons o dominio público), citando a su autor.</p>
+          <p class="ref__nota">Cada foto tiene su crédito abajo y en la página de su festividad.</p>
+        </article>
+      </div>
+
+      <div class="creditos-fotos reveal">
+        <h3>Créditos de las fotografías <span id="fotos-total"></span></h3>
+        <div class="creditos-fotos__lista" id="creditos-fotos"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Pie ============ -->
+  <footer class="pie">
+    <div class="pie__paleta" aria-label="Paleta de color Indian Summer">
+      <span style="--c:#B4675E">Dusky Dune</span>
+      <span style="--c:#B8245A">Hibiscus</span>
+      <span style="--c:#7B1B2D">Citrus Red</span>
+      <span style="--c:#B89B4C">Gold Dust</span>
+      <span style="--c:#6A6F61">Smoky Jade</span>
+    </div>
+    <p class="pie__om" lang="hi">ॐ शान्तिः शान्तिः शान्तिः</p>
+    <p>Utsava · Calendario Hindú <span id="anio-pie">2027</span> — Proyecto de <strong>Ética y Trascendencia</strong></p>
+    <p class="pie__fuentes">Fechas: Drik Panchang y HinduPad. Ilustraciones y patrones originales en SVG. Fotografías: Wikimedia Commons.</p>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="js/data/festividades.js"></script>
+  <script src="js/data/fotos.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

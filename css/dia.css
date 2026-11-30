@@ -1,0 +1,553 @@
+/* ==========================================================================
+   Utsava · Página de detalle de un día (dia.html)
+   Usa los tokens y componentes de styles.css.
+   ========================================================================== */
+
+.pagina-dia { background: var(--ivory); }
+.pagina-dia .nav { background: rgba(23, 13, 16, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(216, 194, 126, .18); }
+.nav__volver {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .82rem; letter-spacing: .08em; text-decoration: none; color: var(--cream); opacity: .85;
+}
+.nav__volver:hover { opacity: 1; color: var(--gold-soft); }
+
+/* ---------- Selector cuando hay varias festividades el mismo día ---------- */
+.varias {
+  position: sticky; top: calc(var(--nav-h) + 4px); z-index: 30;
+  margin-top: calc(var(--nav-h) + 4px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+  padding: 10px var(--gutter);
+  background: rgba(46, 12, 23, .92); color: var(--cream);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(216, 194, 126, .2);
+  font-size: .8rem;
+}
+.varias p { margin: 0; letter-spacing: .14em; text-transform: uppercase; font-size: .66rem; color: var(--gold-soft); }
+.varias a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px; text-decoration: none;
+  border: 1px solid rgba(216, 194, 126, .35);
+  transition: background .25s, border-color .25s;
+}
+.varias a:hover { background: rgba(243, 235, 221, .1); border-color: var(--gold-soft); }
+.varias a span { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+
+/* ---------- Encabezado de la festividad ---------- */
+.fest { --c: var(--cat-mayor); }
+.fest--mayor { --c: var(--cat-mayor); }
+.fest--deidad { --c: var(--cat-deidad); }
+.fest--regional { --c: var(--cat-regional); }
+.fest--vrata { --c: var(--cat-vrata); }
+
+.fest__hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: calc(var(--nav-h) + 48px) var(--gutter) 90px;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 55% 70% at 25% 45%, color-mix(in srgb, var(--c) 45%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 95% 100%, rgba(123, 27, 45, .55), transparent 70%),
+    var(--ink);
+}
+.varias + .fest .fest__hero, .fest + .fest .fest__hero { padding-top: 64px; }
+.fest__hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 18px;
+  background: radial-gradient(circle at 50% 100%, var(--ivory) 12px, transparent 12.5px) repeat-x;
+  background-size: 30px 18px;
+}
+.fest__deva-fondo {
+  position: absolute; right: -2vw; bottom: -4vw; z-index: -1;
+  font: 400 clamp(9rem, 26vw, 24rem)/1 var(--f-deva-display);
+  color: var(--cream); opacity: .04; white-space: nowrap; pointer-events: none;
+}
+.fest__hero-in {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+.fest__arte { position: relative; display: grid; justify-items: center; }
+.fest__mandala {
+  position: absolute; z-index: -1; top: 50%; left: 50%; width: min(150%, 760px); aspect-ratio: 1;
+  translate: -50% -50%; color: var(--gold); opacity: .18;
+  animation: girar 180s linear infinite;
+}
+.fest__mandala svg { width: 100%; height: 100%; }
+.escena-fest {
+  width: min(100%, 440px); height: auto;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .55)) drop-shadow(0 0 70px color-mix(in srgb, var(--c) 40%, transparent));
+}
+
+.volver {
+  display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.6rem;
+  font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  color: rgba(243, 235, 221, .75);
+  transition: color .25s, gap .25s;
+}
+.volver:hover { color: var(--gold-soft); gap: .8rem; }
+
+.fest__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1rem; }
+.fest__cat {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--c); color: var(--cream);
+  font: 500 .7rem/1 var(--f-ui); letter-spacing: .16em; text-transform: uppercase;
+}
+.fest--deidad .fest__cat { color: var(--ink); }
+.fest__fecha { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-soft); }
+
+.fest__nombre {
+  margin: 0;
+  font: 500 clamp(3.2rem, 8vw, 6.6rem)/.92 var(--f-display);
+  letter-spacing: -.015em;
+}
+.fest__deva { margin: .6rem 0 0; font: 400 clamp(1.6rem, 3.4vw, 2.6rem)/1.3 var(--f-deva-display); color: var(--gold-soft); }
+.fest__resumen {
+  margin: 1.4rem 0 0; max-width: 46ch;
+  font: italic 400 clamp(1.25rem, 2vw, 1.55rem)/1.4 var(--f-display);
+  color: rgba(243, 235, 221, .88);
+}
+.fest__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 1.8rem 0 0; padding: 0; }
+.fest__chips li {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 10px; border-radius: 999px;
+  border: 1px solid rgba(216, 194, 126, .28);
+  background: rgba(243, 235, 221, .05);
+  font-size: .84rem; color: rgba(243, 235, 221, .85);
+}
+.fest__chips b { font-weight: 500; color: var(--cream); }
+.fest__chips .icon { width: 20px; height: 20px; color: var(--gold-soft); }
+.fest__chips .luna { position: static; width: 14px; height: 14px; margin: 0 3px; }
+
+/* Entrada escalonada del encabezado */
+.entra { opacity: 0; translate: 0 22px; animation: entrar .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 110ms + 100ms); }
+.fest__arte.entra { translate: 0 0; scale: .94; animation-name: entrar-arte; animation-duration: 1.2s; }
+@keyframes entrar { to { opacity: 1; translate: 0 0; } }
+@keyframes entrar-arte { to { opacity: 1; scale: 1; } }
+
+/* ---------- Cuerpo ---------- */
+.fest__cuerpo {
+  max-width: 1180px; margin: 0 auto;
+  padding: clamp(60px, 8vw, 100px) var(--gutter) clamp(70px, 9vw, 110px);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px);
+}
+.bloque h2 {
+  display: flex; align-items: baseline; gap: .8rem;
+  margin: 0 0 1.4rem;
+  font: 500 clamp(1.9rem, 3.4vw, 2.6rem)/1.05 var(--f-display); color: var(--citrus);
+}
+.bloque h2 .num { font: 400 1rem/1 var(--f-deva-display); color: var(--gold); min-width: 1.6em; }
+
+.bloque--historia { grid-column: span 7; }
+.bloque--historia p { margin: 0 0 1.1rem; font-size: 1.04rem; line-height: 1.75; color: #3E2B2E; }
+.bloque--historia p:first-of-type::first-letter {
+  float: left; margin: .08em .12em 0 0;
+  font: 500 4.4rem/.8 var(--f-display); color: var(--c);
+}
+
+.ficha {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 1.8rem 0 0;
+  border-radius: 18px; overflow: hidden;
+  background: var(--line); box-shadow: 0 0 0 1px var(--line);
+}
+.ficha div { padding: 14px 18px; background: var(--sand); }
+.ficha dt { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.ficha dd { margin: 4px 0 0; font: 500 1.08rem/1.3 var(--f-display); color: var(--text); }
+.ficha dd [lang="hi"] { font-size: .85em; color: var(--gold-deep); }
+
+.bloque--celebra { grid-column: span 5; }
+.celebra { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.celebra li {
+  display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start;
+  padding: 16px 18px; border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 16px 34px -26px rgba(123, 27, 45, .5);
+  transition: transform .4s var(--ease), box-shadow .4s;
+}
+.celebra li:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 16px 34px -22px rgba(123, 27, 45, .5); }
+.celebra__icono {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 14%, white); color: var(--c);
+}
+.fest--deidad .celebra__icono { color: var(--gold-deep); }
+.celebra__icono .icon { width: 26px; height: 26px; }
+.celebra h3 { margin: 2px 0 4px; font: 600 1.25rem/1.15 var(--f-display); color: var(--text); }
+.celebra p { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+.bloque--curiosos { grid-column: 1 / -1; }
+.curiosos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.curiosos li {
+  position: relative; overflow: hidden;
+  padding: 26px 24px 24px;
+  border-radius: 22px;
+  color: var(--cream);
+  background: var(--patron-ojival), linear-gradient(160deg, color-mix(in srgb, var(--tono) 88%, white), var(--tono) 55%, color-mix(in srgb, var(--tono) 70%, black));
+  box-shadow: 0 24px 50px -30px rgba(123, 27, 45, .6);
+  transition: transform .5s var(--ease);
+}
+.curiosos li:hover { transform: translateY(-6px) rotate(-.4deg); }
+.curiosos li:nth-child(1) { --tono: var(--hibiscus); }
+.curiosos li:nth-child(2) { --tono: var(--gold-deep); }
+.curiosos li:nth-child(3) { --tono: var(--jade); }
+.curiosos__num { display: block; font: 400 2.6rem/1 var(--f-deva-display); color: var(--cream); opacity: .4; margin-bottom: .6rem; }
+.curiosos__sabias { display: block; margin-bottom: .5rem; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-soft); }
+.curiosos p { margin: 0; font-size: .98rem; line-height: 1.55; }
+
+.reflexion {
+  grid-column: 1 / -1;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 60px); align-items: center;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 28px;
+  color: var(--cream);
+  background: var(--patron-ojival), radial-gradient(ellipse 70% 90% at 0% 0%, color-mix(in srgb, var(--c) 40%, transparent), transparent 70%), var(--wine);
+}
+.reflexion__mandala { position: absolute; right: -120px; top: 50%; translate: 0 -50%; width: 420px; z-index: -1; color: var(--gold); opacity: .14; animation: girar 160s linear infinite; }
+.reflexion .kicker { margin-bottom: .8rem; }
+.reflexion__valor { margin: 0; font: 500 clamp(2.4rem, 5vw, 3.8rem)/1 var(--f-display); color: var(--cream); }
+.reflexion__texto { margin: 0; font: italic 400 clamp(1.2rem, 1.9vw, 1.45rem)/1.45 var(--f-display); color: rgba(243, 235, 221, .9); }
+.reflexion__pregunta {
+  margin-top: 1.4rem; padding: 16px 20px; border-radius: 16px;
+  border: 1px dashed rgba(216, 194, 126, .5);
+  background: rgba(243, 235, 221, .05);
+}
+.reflexion__pregunta span { display: block; margin-bottom: 4px; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-soft); }
+.reflexion__pregunta p { margin: 0; font-size: 1rem; }
+
+/* ---------- Navegación entre días ---------- */
+.dia-nav {
+  max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter) clamp(70px, 9vw, 110px);
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch;
+}
+.dia-nav a {
+  display: grid; gap: 2px; padding: 16px 20px; border-radius: 18px; text-decoration: none;
+  background: #fff; box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow .3s, transform .3s var(--ease);
+}
+.dia-nav a:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--gold), 0 18px 40px -26px rgba(123, 27, 45, .5); }
+.dia-nav small { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.dia-nav b { font: 500 1.3rem/1.15 var(--f-display); color: var(--citrus); }
+.dia-nav span { font-size: .8rem; color: var(--muted); }
+.dia-nav__sig { text-align: right; }
+.dia-nav__centro {
+  align-self: center; display: inline-flex !important; align-items: center; justify-content: center;
+  padding: 0 24px !important; min-height: 48px; border-radius: 999px !important;
+  background: var(--citrus) !important; color: var(--cream);
+  font-size: .76rem; letter-spacing: .14em; text-transform: uppercase;
+}
+.dia-nav__vacio { visibility: hidden; }
+
+/* ---------- Sin festividad ---------- */
+.sin-fest {
+  min-height: 100svh; display: grid; place-items: center; text-align: center;
+  padding: calc(var(--nav-h) + 40px) var(--gutter) 60px;
+  background: var(--ink); color: var(--cream);
+}
+.sin-fest h1 { margin: 0 0 1rem; font: 500 clamp(2.4rem, 6vw, 4rem)/1 var(--f-display); }
+.sin-fest p { margin: 0 0 2rem; color: rgba(243, 235, 221, .75); }
+
+.pie--dia::before { display: none; }
+
+/* ---------- Animaciones de las ilustraciones ---------- */
+.escena-fest .e-titila { animation: titilar 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-pulso { transform-box: fill-box; transform-origin: center; animation: e-pulso 4.5s ease-in-out infinite alternate; }
+.escena-fest .e-pulso-suave { animation: e-suave 3s ease-in-out infinite alternate; }
+.escena-fest .e-gira { animation: girar 50s linear infinite; }
+.escena-fest .e-gira-lento { animation: girar 90s linear infinite; }
+.escena-fest .e-gira-inverso { animation: girar 120s linear infinite reverse; }
+.escena-fest .e-gira-c { transform-box: fill-box; transform-origin: center; animation: girar 40s linear infinite; }
+.escena-fest .e-oscila { animation: e-oscila 3.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-oscila-c { transform-box: fill-box; transform-origin: 50% 15%; animation: e-oscila 2.8s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-oscila-tl { transform-box: fill-box; transform-origin: 0 0; animation: e-oscila 2.4s ease-in-out infinite alternate; }
+.escena-fest .e-oscila-lento { animation: e-oscila-lento 4.5s ease-in-out infinite alternate; }
+.escena-fest .e-columpio { animation: e-columpio 3.4s ease-in-out infinite alternate; }
+.escena-fest .e-columpio-lento { animation: e-oscila-lento 4s ease-in-out infinite alternate; }
+.escena-fest .e-mece { animation: mecer 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-mece-lento { animation: e-mece-lento 6s ease-in-out infinite alternate; }
+.escena-fest .e-halo { transform-box: fill-box; transform-origin: center; animation: brillo 1.8s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama .9s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-fuego { animation: e-fuego 1.1s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-cae { animation: e-cae var(--t, 9s) linear infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-chispa { animation: e-chispa 2.6s ease-out infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-lluvia { animation: e-lluvia 1.1s linear infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-estalla { transform-box: fill-box; transform-origin: center; animation: e-estalla 3.2s ease-out infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-hierve { transform-box: fill-box; transform-origin: center; animation: e-hierve 1.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-gotea { animation: e-gotea 2.4s ease-in infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-vapor { animation: e-vapor 3.2s ease-out infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-gota { animation: e-gota 1.6s ease-in infinite; }
+.escena-fest .e-ola { animation: e-ola 4s linear infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-flota { animation: e-flota 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-flota-lento { animation: e-flota 8s ease-in-out infinite alternate; }
+.escena-fest .e-deriva { animation: e-deriva 14s ease-in-out infinite alternate; }
+.escena-fest .e-nube { animation: e-nube 6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-bandera { animation: e-bandera 1.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.escena-fest .e-giro-dash { animation: e-dash 7s linear infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-fluye { animation: e-fluye 1.2s linear infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-onda { transform-box: fill-box; transform-origin: center; animation: e-onda 3.6s ease-out infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-moneda { animation: e-moneda 2.8s ease-in infinite; animation-delay: var(--d, 0s); }
+.escena-fest .e-flecha { stroke-dasharray: 150; animation: e-flecha 3s ease-in infinite; }
+.escena-fest .e-rayo { animation: e-rayo 5s linear infinite; }
+.escena-fest .e-lengua { transform-box: fill-box; transform-origin: 50% 0; animation: e-lengua .5s ease-in-out infinite alternate; }
+
+@keyframes e-pulso { from { scale: .92; opacity: .75; } to { scale: 1.06; opacity: 1; } }
+@keyframes e-suave { from { opacity: .55; } to { opacity: 1; } }
+@keyframes e-oscila { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes e-oscila-lento { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes e-columpio { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes e-mece-lento { from { translate: -2px 0; } to { translate: 2px 2px; } }
+@keyframes e-fuego { from { scale: 1 1; } to { scale: .94 1.06; } }
+@keyframes e-cae { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(var(--x, 0), 540px) rotate(540deg); } }
+@keyframes e-chispa { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--x, 0), -170px); opacity: 0; } }
+@keyframes e-lluvia { from { transform: translate(0, -30px); opacity: 0; } 20% { opacity: 1; } to { transform: translate(-8px, 50px); opacity: 0; } }
+@keyframes e-estalla { 0% { scale: .1; opacity: 0; } 15% { opacity: 1; } 60% { scale: 1.1; opacity: .9; } 100% { scale: 1.25; opacity: 0; } }
+@keyframes e-hierve { from { scale: 1; } to { scale: 1.16; } }
+@keyframes e-gotea { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+@keyframes e-vapor { 0% { transform: translateY(0); opacity: .8; } 100% { transform: translateY(-30px); opacity: 0; } }
+@keyframes e-gota { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+@keyframes e-ola { from { transform: translateX(0); } to { transform: translateX(-50px); } }
+@keyframes e-flota { from { translate: 0 -5px; } to { translate: 0 6px; } }
+@keyframes e-deriva { from { translate: -10px 0; } to { translate: 10px 0; } }
+@keyframes e-nube { from { scale: .94; } to { scale: 1.08; } }
+@keyframes e-bandera { from { scale: 1 1; } to { scale: .8 1.05; } }
+@keyframes e-dash { to { stroke-dashoffset: -220; } }
+@keyframes e-fluye { to { stroke-dashoffset: -60; } }
+@keyframes e-onda { from { scale: .6; opacity: .9; } to { scale: 2.6; opacity: 0; } }
+@keyframes e-moneda { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(250px); opacity: 0; } }
+@keyframes e-flecha { 0% { stroke-dashoffset: 150; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes e-rayo { 0%, 88%, 92%, 100% { opacity: 0; } 89%, 91% { opacity: 1; } }
+@keyframes e-lengua { from { scale: 1 1; } to { scale: 1 .4; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .fest__hero-in { grid-template-columns: 1fr; }
+  .escena-fest { width: min(78vw, 360px); }
+  .fest__cab { text-align: left; }
+  .bloque--historia, .bloque--celebra { grid-column: 1 / -1; }
+  .curiosos { grid-template-columns: 1fr; }
+  .ficha { grid-template-columns: 1fr; }
+  .reflexion { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .fest__hero { padding-top: calc(var(--nav-h) + 28px); }
+  .dia-nav { grid-template-columns: 1fr 1fr; }
+  .dia-nav__centro { grid-column: 1 / -1; grid-row: 1; }
+  .varias { position: static; }
+}
+
+/* ==========================================================================
+   Fase 3 · Índice, galería de fotos, leyenda, símbolos, rituales, comida y ropa
+   ========================================================================== */
+
+/* ---------- Índice de la página ---------- */
+.indice {
+  max-width: 1180px; margin: 0 auto; padding: 26px var(--gutter) 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.indice span { margin-right: 6px; font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.indice a {
+  padding: 6px 14px; border-radius: 999px; text-decoration: none;
+  font-size: .8rem; color: var(--citrus);
+  background: #fff; box-shadow: inset 0 0 0 1px var(--line);
+  transition: background .25s, color .25s, box-shadow .25s;
+}
+.indice a:hover { background: var(--c); color: var(--cream); box-shadow: inset 0 0 0 1px var(--c); }
+.fest--deidad .indice a:hover { color: var(--ink); }
+
+/* ---------- Galería ---------- */
+.galeria { max-width: 1180px; margin: 0 auto; padding: clamp(40px, 6vw, 70px) var(--gutter) 0; }
+.galeria__cab { margin-bottom: 1.4rem; }
+.galeria__cab h2 { margin: .4rem 0 0; font: 500 clamp(2rem, 4.4vw, 3.2rem)/1 var(--f-display); color: var(--citrus); }
+.galeria__rejilla {
+  display: grid; gap: 14px;
+  grid-template-columns: 1.6fr 1fr;
+  grid-auto-rows: clamp(170px, 19vw, 250px);
+}
+.galeria--1 { grid-template-columns: 1fr; grid-auto-rows: clamp(260px, 42vw, 520px); }
+.galeria--2 { grid-auto-rows: clamp(220px, 30vw, 380px); }
+.galeria--3 .foto:first-child, .galeria--4 .foto:first-child { grid-row: span 2; }
+.galeria--4 { grid-template-columns: 1.7fr 1fr 1fr; }
+.galeria--4 .foto:nth-child(2) { grid-column: span 2; }
+
+.foto {
+  position: relative; margin: 0; overflow: hidden; border-radius: 22px;
+  background: var(--sand);
+  box-shadow: 0 0 0 1px var(--line), 0 26px 50px -30px rgba(23, 13, 16, .6);
+}
+.foto__btn { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.foto__btn:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.foto img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 1.2s var(--ease), filter .6s;
+}
+.foto:hover img { transform: scale(1.05); }
+.foto figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; gap: 2px;
+  padding: 40px 18px 14px;
+  background: linear-gradient(transparent, rgba(23, 13, 16, .85));
+  color: var(--cream); pointer-events: none;
+}
+.foto__pie { font: 500 1.08rem/1.25 var(--f-display); }
+.foto__credito { font-size: .64rem; letter-spacing: .06em; opacity: .7; }
+.galeria--4 .foto:nth-child(n+3) .foto__pie, .galeria--3 .foto:nth-child(n+2) .foto__pie { font-size: .98rem; }
+
+/* ---------- Visor ---------- */
+.visor {
+  width: min(96vw, 1200px); max-width: none; max-height: 94vh; padding: 0;
+  border: 0; border-radius: 20px; overflow: visible;
+  background: transparent; color: var(--cream);
+}
+.visor::backdrop { background: rgba(14, 7, 10, .9); backdrop-filter: blur(6px); }
+.visor figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.visor img { max-width: 100%; max-height: 78vh; border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+.visor figcaption { display: grid; gap: 4px; text-align: center; max-width: 70ch; }
+.visor__n { font-size: .66rem; letter-spacing: .2em; color: var(--gold-soft); }
+.visor__pie { font: 500 1.3rem/1.3 var(--f-display); }
+.visor__credito { font-size: .74rem; color: rgba(243, 235, 221, .7); }
+.visor__credito a { color: var(--gold-soft); }
+.visor__cerrar, .visor__flecha {
+  position: absolute; z-index: 2; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(243, 235, 221, .12); color: var(--cream); font-size: 1.8rem; line-height: 1;
+  border: 1px solid rgba(216, 194, 126, .35); cursor: pointer;
+  transition: background .25s;
+}
+.visor__cerrar:hover, .visor__flecha:hover { background: var(--citrus); }
+.visor__cerrar { top: -8px; right: -8px; }
+.visor__flecha { top: 38%; }
+.visor__flecha--ant { left: -12px; }
+.visor__flecha--sig { right: -12px; }
+
+/* ---------- Leyenda ---------- */
+.bloque--leyenda {
+  grid-column: 1 / -1;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 56px);
+  padding: clamp(30px, 5vw, 60px);
+  border-radius: 28px;
+  background: var(--patron-buti), linear-gradient(160deg, #FFFDF8, var(--sand));
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgba(123, 27, 45, .5);
+}
+.bloque--leyenda::before {
+  content: ""; position: absolute; inset: 12px; z-index: -1; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  pointer-events: none;
+}
+.leyenda__cab h2 { margin-bottom: .6rem; }
+.leyenda__titulo { margin: 0; font: italic 500 clamp(1.6rem, 2.8vw, 2.3rem)/1.15 var(--f-display); color: var(--c); }
+.fest--deidad .leyenda__titulo { color: var(--gold-deep); }
+.leyenda__texto { columns: 2 300px; column-gap: clamp(24px, 3vw, 44px); }
+.leyenda__texto p { margin: 0 0 1rem; font-size: 1.02rem; line-height: 1.75; color: #3E2B2E; break-inside: avoid-column; }
+.leyenda__texto p:first-child::first-letter {
+  float: left; margin: .08em .12em 0 0;
+  font: 500 4.2rem/.8 var(--f-display); color: var(--c);
+}
+.origen {
+  grid-column: 1 / -1;
+  padding: 20px 24px; border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 7%, white);
+  border-left: 4px solid var(--c);
+}
+.origen h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 .6rem; font: 600 1.35rem/1.1 var(--f-display); color: var(--text); }
+.origen h3 .icon { width: 22px; height: 22px; color: var(--c); }
+.origen p { margin: 0 0 .6rem; font-size: .95rem; line-height: 1.65; color: #4A3639; }
+.origen p:last-child { margin-bottom: 0; }
+
+/* ---------- Símbolos ---------- */
+.bloque--simbolos { grid-column: 1 / -1; }
+.simbolos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.simbolos li {
+  position: relative; padding: 58px 22px 22px; border-radius: 22px;
+  background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -30px rgba(123, 27, 45, .5);
+  transition: transform .45s var(--ease), box-shadow .45s;
+}
+.simbolos li:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent), 0 24px 44px -28px rgba(123, 27, 45, .55); }
+.simbolos__orn {
+  position: absolute; left: 22px; top: 20px; width: 26px; height: 26px; rotate: 45deg; border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 18%, white); box-shadow: inset 0 0 0 1.5px var(--c);
+}
+.simbolos__orn::after { content: ""; position: absolute; inset: 8px; border-radius: 2px; background: var(--c); }
+.simbolos h3 { margin: 0 0 .4rem; font: 600 1.3rem/1.15 var(--f-display); color: var(--text); }
+.simbolos p { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+/* ---------- Rituales ---------- */
+.bloque--rituales { grid-column: 1 / -1; }
+.rituales {
+  list-style: none; margin: 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  counter-reset: paso;
+}
+.rituales::before {
+  content: ""; position: absolute; left: 24px; right: 24px; top: 23px; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 14px);
+}
+.rituales li { position: relative; padding-top: 62px; counter-increment: paso; }
+.rituales li::before {
+  content: counter(paso); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  font: 600 1.3rem/1 var(--f-display); color: var(--cream);
+  background: var(--c); box-shadow: 0 0 0 6px var(--ivory), 0 10px 22px -8px var(--c);
+}
+.fest--deidad .rituales li::before { color: var(--ink); }
+.rituales__paso { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.rituales h3 { margin: .2rem 0 .4rem; font: 600 1.3rem/1.15 var(--f-display); color: var(--text); }
+.rituales p { margin: 0; font-size: .92rem; line-height: 1.6; color: #4A3639; }
+
+/* ---------- Comida y ropa ---------- */
+.bloque--comida { grid-column: span 7; }
+.comida { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.comida li {
+  display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start;
+  padding: 16px 20px; border-radius: 18px;
+  background: linear-gradient(120deg, #fff, color-mix(in srgb, var(--gold) 8%, white));
+  box-shadow: 0 0 0 1px var(--line);
+}
+.comida__icono { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: color-mix(in srgb, var(--gold) 20%, white); color: var(--gold-deep); }
+.comida__icono .icon { width: 28px; height: 28px; }
+.comida h3 { margin: 2px 0 4px; font: 600 1.25rem/1.15 var(--f-display); color: var(--text); }
+.comida p { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+.bloque--ropa { grid-column: span 5; }
+.ropa {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 28px 28px 30px; border-radius: 22px; min-height: calc(100% - 4rem);
+  color: var(--cream);
+  background: var(--patron-ojival), linear-gradient(160deg, color-mix(in srgb, var(--c) 85%, white), var(--c) 55%, color-mix(in srgb, var(--c) 60%, black));
+  box-shadow: 0 24px 50px -30px rgba(123, 27, 45, .6);
+}
+.fest--deidad .ropa { background: var(--patron-ojival), linear-gradient(160deg, #C9AE62, var(--gold-deep) 60%, #5E4A1C); }
+.ropa__orn { position: absolute; right: -90px; bottom: -90px; width: 240px; z-index: -1; color: var(--cream); opacity: .14; animation: girar 120s linear infinite; }
+.ropa__orn svg { width: 100%; height: 100%; }
+.ropa p { margin: 0; font: italic 400 1.22rem/1.55 var(--f-display); }
+
+/* ---------- Responsive de la fase 3 ---------- */
+@media (max-width: 1000px) {
+  .simbolos, .rituales { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rituales::before { display: none; }
+}
+@media (max-width: 900px) {
+  .bloque--leyenda { grid-template-columns: 1fr; }
+  .bloque--comida, .bloque--ropa { grid-column: 1 / -1; }
+  .galeria__rejilla, .galeria--4 { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(150px, 34vw, 260px); }
+  .galeria--3 .foto:first-child, .galeria--4 .foto:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .galeria--4 .foto:nth-child(2) { grid-column: auto; }
+  .galeria--4 .foto:nth-child(4) { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .simbolos, .rituales { grid-template-columns: 1fr; }
+  .galeria__rejilla, .galeria--4 { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+  .galeria--4 .foto:nth-child(n) { grid-column: auto; }
+  .bloque--leyenda { padding: 26px 20px; }
+  .visor__flecha { top: auto; bottom: -58px; }
+  .visor__flecha--ant { left: calc(50% - 56px); }
+  .visor__flecha--sig { right: calc(50% - 56px); }
+}
+@media (max-width: 560px) {
+  .galeria__cab .kicker { flex-wrap: wrap; letter-spacing: .2em; line-height: 1.5; }
+  .indice { gap: 6px; }
+  .indice a { padding: 5px 11px; font-size: .74rem; }
+}
+@media (max-width: 560px) {
+  .rituales { gap: 22px; }
+  .rituales li { padding: 2px 0 0 64px; min-height: 48px; }
+  .simbolos li { padding: 20px 20px 20px 62px; }
+  .simbolos__orn { left: 20px; top: 24px; }
+}
